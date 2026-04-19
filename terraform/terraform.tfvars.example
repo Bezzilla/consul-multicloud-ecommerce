@@ -1,0 +1,8 @@
+# Copy this file to terraform.tfvars and fill in your AWS credentials
+# DO NOT commit terraform.tfvars to git
+
+aws_region            = "eu-central-1"
+aws_access_key_id     = "YOUR_AWS_ACCESS_KEY_ID"
+aws_secret_access_key = "YOUR_AWS_SECRET_ACCESS_KEY"
+k8s_cluster_name      = "myapp-eks-cluster"
+k8s_version           = "1.27"

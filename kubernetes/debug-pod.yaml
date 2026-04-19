@@ -1,0 +1,14 @@
+# Debug Pod - use for troubleshooting network connectivity between services
+# Source: https://gitlab.com/twn-youtube/consul-crash-course
+# Usage: kubectl apply -f debug-pod.yaml
+#        kubectl exec -it curl-debug-pod -- sh
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: curl-debug-pod
+spec:
+  containers:
+    - name: curl-container
+      image: curlimages/curl:latest
+      command: ["sleep", "3600"]

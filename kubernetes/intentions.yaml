@@ -1,0 +1,15 @@
+# ServiceIntentions - allows frontend on EKS to call shippingservice on LKE peer
+# Source: https://gitlab.com/twn-youtube/consul-crash-course
+# Apply this on the LKE cluster
+
+apiVersion: consul.hashicorp.com/v1alpha1
+kind: ServiceIntentions
+metadata:
+  name: shipping-allow-eks
+spec:
+  destination:
+    name: shippingservice
+  sources:
+    - name: frontend          # name of the service on EKS sending traffic
+      action: allow
+      peer: eks

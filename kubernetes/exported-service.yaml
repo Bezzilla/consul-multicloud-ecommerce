@@ -1,0 +1,13 @@
+# ExportedServices - makes shippingservice available to the EKS peer cluster
+# Source: https://gitlab.com/twn-youtube/consul-crash-course
+# Apply this on the LKE cluster (where shippingservice runs)
+
+apiVersion: consul.hashicorp.com/v1alpha1
+kind: ExportedServices
+metadata:
+  name: default
+spec:
+  services:
+    - name: "shippingservice"
+      consumers:
+        - peer: eks

@@ -1,0 +1,11 @@
+# Consul Mesh Configuration - enables peering through mesh gateways
+# Source: https://gitlab.com/twn-youtube/consul-crash-course
+# Apply this on BOTH clusters (EKS and LKE) after installing Consul
+
+apiVersion: consul.hashicorp.com/v1alpha1
+kind: Mesh
+metadata:
+  name: mesh
+spec:
+  peering:
+    peerThroughMeshGateways: true

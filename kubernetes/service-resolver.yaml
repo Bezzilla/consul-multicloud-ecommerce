@@ -1,0 +1,15 @@
+# ServiceResolver - configures failover for shippingservice to LKE peer
+# Source: https://gitlab.com/twn-youtube/consul-crash-course
+# Apply this on the EKS cluster
+# When shippingservice on EKS is unavailable, traffic fails over to shippingservice on LKE
+
+apiVersion: consul.hashicorp.com/v1alpha1
+kind: ServiceResolver
+metadata:
+  name: shippingservice
+spec:
+  connectTimeout: 15s
+  failover:
+    "*":
+      targets:
+        - peer: "lke"
